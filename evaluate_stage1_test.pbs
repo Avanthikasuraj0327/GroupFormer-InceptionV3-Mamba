@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N mamba_stage1_test
+#PBS -q workq
+#PBS -l nodes=node01:ppn=8
+#PBS -l ngpus=1
+#PBS -l mem=32gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+
+cd /home/s_divya2/GroupActivity/kaggle_patched/GroupFormer || exit 1
+source ~/.bashrc
+conda activate groupformer_mamba
+
+python3 -u evaluate_test_mamba.py

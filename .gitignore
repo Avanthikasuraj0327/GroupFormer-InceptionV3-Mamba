@@ -1,0 +1,90 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Environments
+venv/
+.venv/
+env/
+.env
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.h5
+
+# Datasets
+/data/
+/dataset/
+/datasets/
+*.zip
+
+# Logs
+*.log
+*.out
+*.err
+
+# Temporary files
+.cache/
+.ipynb_checkpoints/
+*.tmp
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Checkpoints and experiment outputs
+checkpoints*/
+*.pth
+*.pt
+*.ckpt
+
+# HPC job outputs
+*.o[0-9]*
+*.e[0-9]*
+*.pbs.log
+
+# Training and debug logs
+*.log
+*.out
+*.err
+
+# Backup scripts
+*.backup*
+*.bak*
+*.pysave
+*.pretrial_backup*
+*.valfix_backup*
+
+# Temporary files
+import
+
+# Large experiment directories
+experiments/
+checkpoints*/
+runs/
+outputs/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Old experimental backups
+*.backup*
+*.bak*
+*.before*
+*.broken_backup
+*.pysave
+*.pretrial_backup*
+*.valfix_backup*
+
+# Cached dataset implementations
+*_cached.py
+
+# HPC outputs
+*.o[0-9]*
+*.e[0-9]*

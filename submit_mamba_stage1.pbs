@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N mamba_stage1
+#PBS -q workq
+#PBS -l nodes=node01:ppn=8
+#PBS -l ngpus=1
+#PBS -l mem=32gb
+#PBS -l walltime=48:00:00
+#PBS -j oe
+#PBS -o /home/s_divya2/GroupActivity/kaggle_patched/GroupFormer/mamba_stage1_pbs.log
+
+cd /home/s_divya2/GroupActivity/kaggle_patched/GroupFormer || exit 1
+
+source /home/s_divya2/miniconda3/etc/profile.d/conda.sh
+conda activate groupformer_mamba
+
+export LD_LIBRARY_PATH="$CONDA_PREFIX/lib:$LD_LIBRARY_PATH"
+export PYTHONPATH="/home/s_divya2/GroupActivity/HorNet:$PYTHONPATH"
+export MAMBA_STAGE=stage1
+export MAMBA_CONFIG=config/cluster_tr/inv3_cluster_sttr_global_w3_b3_mamba_stage1.yaml
+export MAMBA_CKPT_DIR=./checkpoints_mamba_stage1
+export MAMBA_EPOCHS=150
+
+python3 -m py_compile run_hornet_groupformer_mamba_actual.py || exit 1
+python3 -u run_hornet_groupformer_mamba_actual.py > hornet_mamba_stage1.log 2>&1
+exit $?
